@@ -1,0 +1,20 @@
+Currently query tracking working with some limitations because we need to parse the request and response manually in our module before we can forward it to Redis and when we get a reply from the Redis.
+In this document we can keep track of these limitations and work on solution ideas if needed: 
+
+These limitations : 
+
+### QUERY STRING 
+
+* Currently we are parsing query with very limited sense and only allowing `TAG` type
+* Only one `TAG` search so followings are not supported:
+   * `CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1 | user_id2}"` -> This is `OR`
+   * `CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1} @User\\.ID:{user_id2}"` -> This is `AND`
+
+### INDEX
+* Currently even though query parsing and other parts index agnostic , current implementation only allows single index . When we are tracking queries we don't put index data so it is in single index mode. Multiple index support would require more implementation. 
+
+## DATA INPUT
+* By data input it means that how we put the data into the `Redis` , currently we are only tracking for the `json.put` event for query tracking , we can't make it generic (for all events) so we need to know how the client is writing to `Redis`
+ 
+
+
