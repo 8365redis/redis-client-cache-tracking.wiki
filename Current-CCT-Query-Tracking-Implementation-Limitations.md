@@ -14,7 +14,7 @@ These limitations :
 * Currently even though query parsing and other parts index agnostic , current implementation only allows single index . When we are tracking queries we don't put index data so it is in single index mode. Multiple index support would require more implementation. 
 
 #### DATA INPUT
-* By data input it means that how we put the data into the `Redis` , currently we are only tracking for the `json.put` event for query tracking , we can't make it generic (for all events) so we need to know how the client is writing to `Redis`
+* By data input it means that how we `put` a new data or `update` the existing data into the `Redis` , currently we are only tracking for the `json.set` event for query tracking , we can't make it generic (for all events) so we need to know how the client is writing to `Redis`
  
 
 
