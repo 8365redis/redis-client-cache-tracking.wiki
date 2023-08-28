@@ -1,0 +1,13 @@
+### New key added , doesn’t affect any query
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant R as Redis
+    participant P as Producer
+    C->>R: CCT.REGISTER app1
+    C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
+    Note right of C: Newly added data doesn't match any query<br/>No new key tracked<br/>Nothing written to client stream
+```
