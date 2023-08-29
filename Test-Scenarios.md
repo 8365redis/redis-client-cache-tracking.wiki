@@ -24,6 +24,7 @@ sequenceDiagram
     C->>R: CCT.REGISTER app1
     C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
+    R->>C: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
     Note right of C: -Newly added data matches query {2} <br/>-New key (users:1) is tracked<br/>-Notification for new key written to client stream
 ```
 
@@ -43,3 +44,20 @@ sequenceDiagram
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "ccc"}'
     Note right of C: -Updated data doesn't match any query<br/>-No new key tracked<br/>-Nothing written to client stream
 ```
+
+### Key’s value updated, old value doesn’t affect any query, new value affects query q1
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant R as Redis
+    participant P as Producer
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
+    C->>R: CCT.REGISTER app1
+    C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
+    R->>C: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
+    Note right of C: -Updated data matches query{3} <br/>-Updated key (users:1) is tracked <br/>-New data{5} is written to client stream
+```
+
