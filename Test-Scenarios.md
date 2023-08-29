@@ -9,5 +9,18 @@ sequenceDiagram
     C->>R: CCT.REGISTER app1
     C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
-    Note right of C: Newly added data doesn't match any query<br/>No new key tracked<br/>Nothing written to client stream
+    Note right of C: -Newly added data doesn't match any query<br/>-No new key tracked<br/>-Nothing written to client stream
+```
+
+### New key added, affects query q1
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant R as Redis
+    participant P as Producer
+    C->>R: CCT.REGISTER app1
+    C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
+    Note right of C: -Newly added data matches query {2} <br/>-New key (users:1) is tracked<br/>-Notification for new key written to client stream
 ```
