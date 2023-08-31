@@ -96,3 +96,21 @@ sequenceDiagram
     R->>C2: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
     Note right of C2: -Updated data match query {5} <br/>-Updated key (users:1) is still tracked <br/>-New data {7 & 8} is written to both client stream (For Client1 last time)
 ```
+
+# Deleted Key
+
+### Key deleted, doesn’t affect any query
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant R as Redis
+    participant P as Producer
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
+    P->>R: JSON.SET users:2 $ '{"ID": "user_id2", "PASSPORT": "bbb"}'
+    C->>R: CCT.REGISTER app1
+    C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{ccc}"
+    P->>R: JSON.DEL users:1
+    Note right of C: -Deleted data doesn't match any query <br/>-Deleted key is not tracked <br/>-No new data is written to stream 
+```
