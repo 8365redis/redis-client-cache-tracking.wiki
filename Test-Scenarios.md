@@ -76,3 +76,22 @@ sequenceDiagram
     R->>C: 'users:1':'{"ID": "user_id1", "PASSPORT": "ccc"}'
     Note right of C: -Updated data doesn't match any query <br/>-Updated key (users:1) no more tracked <br/>-New data{5} is written to client stream for last time
 ```
+
+### Key’s value updated, old value affects query q1, new value affects q2
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C1 as Client1
+    participant C2 as Client2
+    participant R as Redis
+    participant P as Producer
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
+    C1->>R: CCT.REGISTER app1
+    C1->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{aaa}"
+    C1->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
+    R->>C1: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
+    R->>C2: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
+    Note right of C2: -Updated data match any query <br/>-Updated key (users:1) is still tracked <br/>-New data{5} is written to both client stream for last time
+```
