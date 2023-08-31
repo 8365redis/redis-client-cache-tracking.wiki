@@ -114,3 +114,20 @@ sequenceDiagram
     P->>R: JSON.DEL users:1
     Note right of C: -Deleted data doesn't match any query <br/>-Deleted key is not tracked <br/>-No new data is written to stream 
 ```
+
+### Key deleted, affects query q1
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant R as Redis
+    participant P as Producer
+    P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
+    P->>R: JSON.SET users:2 $ '{"ID": "user_id2", "PASSPORT": "bbb"}'
+    C->>R: CCT.REGISTER app1
+    C->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{aaa}"
+    P->>R: JSON.DEL users:1
+    R->>C: 'users:1':''
+    Note right of C: -Deleted data matches previous query <br/>-Deleted key is no more tracked <br/>-Notification is send to client with empty data<br/>-Query is still tracked 
+```
