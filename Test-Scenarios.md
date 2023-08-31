@@ -88,6 +88,7 @@ sequenceDiagram
     participant P as Producer
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "aaa"}'
     C1->>R: CCT.REGISTER app1
+    C2->>R: CCT.REGISTER app1
     C1->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{aaa}"
     C1->>R: CCT.FT.SEARCH userIndex "@PASSPORT:{bbb}"
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
