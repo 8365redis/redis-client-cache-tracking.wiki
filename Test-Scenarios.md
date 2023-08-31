@@ -93,5 +93,5 @@ sequenceDiagram
     P->>R: JSON.SET users:1 $ '{"ID": "user_id1", "PASSPORT": "bbb"}'
     R->>C1: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
     R->>C2: 'users:1':'{"ID": "user_id1", "PASSPORT": "bbb"}'
-    Note right of C2: -Updated data match any query <br/>-Updated key (users:1) is still tracked <br/>-New data{5} is written to both client stream for last time
+    Note right of C2: -Updated data match query {4} <br/>-Updated key (users:1) is still tracked <br/>-New data {6 & 7} is written to both client stream (For Client1 last time)
 ```
