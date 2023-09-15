@@ -9,6 +9,23 @@ These limitations :
 * Only one `TAG` search so followings are not supported:
    * `CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1 | user_id2}"` -> This is `OR`
    * `CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1} @User\\.Address\\.ID:{user_id2}"` -> This is `AND`
+* Currently array based indexes are not supported and they will be ignored
+* Supported standard/basic queries : 
+```
+CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id2}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.Address\\.ID:{add_id3}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.PASSPORT:{ddd\\-dd\\-dd}"
+```
+* Not supported (currently) queries:
+```
+CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1 | user_id2}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.ID:{user_id1} @User\\.ID:{user_id2}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.PASSPORT:{ccc\\-cc\\-cc} @User\\.Address\\.ID:{add_id3}"
+CCT.FT.SEARCH usersJsonIdx "@User\\.PASSPORT:{ccc\\-cc\\-cc} @User\\.Address\\.ID:{add_id3} @User\\.ID:{user_id3}"
+```
+
 
 #### INDEX
 * Currently even though query parsing and other parts index agnostic , current implementation only allows single index . When we are tracking queries we don't put index data so it is in single index mode. Multiple index support would require more implementation. 
