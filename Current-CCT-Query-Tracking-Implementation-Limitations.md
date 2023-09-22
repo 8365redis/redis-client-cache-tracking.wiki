@@ -33,5 +33,9 @@ CCT.FT.SEARCH usersJsonIdx "@User\\.PASSPORT:{ccc\\-cc\\-cc} @User\\.Address\\.I
 #### DATA INPUT
 * By data input it means that how we `put` a new data or `update` the existing data into the `Redis` , currently we are only tracking for the `json.set` event for query tracking , we can't make it generic (for all events) so we need to know how the client is writing to `Redis`
  
+#### Return Count
+* In the server side we don't change the query as return size for default search is 10 which could be increased by client with `LIMIT OFFSET NUM`
+More info : https://redis.io/commands/ft.search/
+
 
 
