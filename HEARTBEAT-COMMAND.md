@@ -4,7 +4,7 @@ Updates the client's TTL (Time to Live) in the query tracking system. Optionally
 
 ## Syntax
 
-`HEARTBEAT_REDIS_COMMAND [<stream_id>]`
+`CCT.HEARTBEAT [<stream_id>]`
 
 
 ## Arguments
@@ -39,11 +39,11 @@ Updates the client's TTL (Time to Live) in the query tracking system. Optionally
 
 ## Example
 
-`HEARTBEAT_REDIS_COMMAND`
+`CCT.HEARTBEAT`
 
 This example updates the client's TTL without trimming the stream.
 
-HEARTBEAT_REDIS_COMMAND 123456-0
+`CCT.HEARTBEAT 123456-0`
 
 This example updates the client's TTL and trims the stream starting from the stream entry with ID `123456-0`.
 
