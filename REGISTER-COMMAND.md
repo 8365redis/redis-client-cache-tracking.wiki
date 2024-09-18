@@ -15,7 +15,7 @@ Registers a client to a query tracking system and sets up a Redis stream for the
   A string representing the group name under which the client's tracking information will be maintained. If this argument is not provided, the `client_name` will be used as the tracking group name by default.
 
 - **`<query_ttl>`** (optional):  
-  The time-to-live (TTL) for the query in seconds. If not provided, a default TTL value will be used. This TTL sets the lifespan for the query results in the cache.
+  The time-to-live (TTL) for the query in seconds. If not provided, a default TTL value will be used. This TTL sets the lifespan for the query results in the cache.This parameter must always come after `<client_tracking_group>` parameter. 
 
 ## Behavior
 
