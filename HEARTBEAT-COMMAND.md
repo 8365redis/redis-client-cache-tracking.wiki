@@ -1,4 +1,4 @@
-# `HEARTBEAT_REDIS_COMMAND`
+# `CCT.HEARTBEAT`
 
 Updates the client's TTL (Time to Live) in the query tracking system. Optionally, it trims the Redis stream from a specified Stream ID.
 
