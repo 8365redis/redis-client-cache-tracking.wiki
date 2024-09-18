@@ -1,0 +1,6 @@
+* Client tracking group set in `REGISTER` command
+* All clients have tracking group even they dont set a tracking group parameter during `REGISTER` command , they will set to the default tracking group name which is their client name . For example `REGISTER app1` will have tracking group name `app1`
+* All the tracking is done via tracking group but in the meta data you can see the client name but it is normal since the it is both client name and client tracking group name.  
+* Client tracking group set is in module memory so if the module restarts this info is lost but since all the clients need to re-register this is not an issue
+* For example if client `app1` registers with client tracking group `grp1` and disconnects. If it registers later without client tracking group it will lost previous tracking info. Because right now its tracking group is set to its name by default (`app1`). 
+* Again for example if client `app1` registers with client tracking group `grp1` and disconnects after a while . If it registers later with same client tracking group (`grp1`) it will have the previous tracking info in the snapshot.
