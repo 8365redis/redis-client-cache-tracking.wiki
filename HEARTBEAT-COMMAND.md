@@ -10,7 +10,7 @@ Updates the client's TTL (Time to Live) in the query tracking system. Optionally
 ## Arguments
 
 - **`<stream_id>`** (optional):  
-  The ID of the stream entry from which the Redis stream will be trimmed. If provided, the command will attempt to trim the stream starting from the given `stream_id`.
+  The ID of the stream entry from which the Redis stream will be trimmed. If provided, the command will attempt to trim the stream until the given `stream_id`.
 
 ## Behavior
 
@@ -23,7 +23,7 @@ Updates the client's TTL (Time to Live) in the query tracking system. Optionally
    - If the TTL update fails, it logs an error and returns the message: `"Updating the TTL failed"`.
 
 3. **Stream Trimming** (Optional):  
-   - If the optional `stream_id` is provided, the command attempts to trim the client's stream starting from the specified `stream_id`.
+   - If the optional `stream_id` is provided, the command attempts to trim the client's stream until to the specified `stream_id`.
    - If the trim operation fails, it returns the error: `"Trim with given Stream ID failed"`.
 
 4. **Success Response**:  
@@ -45,6 +45,6 @@ This example updates the client's TTL without trimming the stream.
 
 `CCT.HEARTBEAT 123456-0`
 
-This example updates the client's TTL and trims the stream starting from the stream entry with ID `123456-0`.
+This example updates the client's TTL and trims the stream until to the stream entry with ID `123456-0`.
 
 
