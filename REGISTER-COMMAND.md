@@ -1,10 +1,10 @@
-# `REGISTER`
+# `CCT.REGISTER`
 
 Registers a client to a query tracking system and sets up a Redis stream for the client to receive updates when the key associated with a query changes.
 
 ## Syntax
 
-`REGISTER_REDIS_COMMAND <client_name> [<client_tracking_group>] [<query_ttl>]`
+`CCT.REGISTER <client_name> [<client_tracking_group>] [<query_ttl>]`
 
 ## Arguments
 
@@ -50,4 +50,6 @@ Registers a client to a query tracking system and sets up a Redis stream for the
 
 ## Example
 
-`Registers `client_1` to tracking group `group_1` with a query TTL of 3600 seconds (1 hour).`
+`CCT.REGISTER client_1 group_1 3600`
+
+Registers `client_1` to tracking group `group_1` with a query TTL of `3600` seconds (1 hour).
